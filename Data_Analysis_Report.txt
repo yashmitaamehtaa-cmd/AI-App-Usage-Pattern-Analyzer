@@ -1,0 +1,23 @@
+AI APP USAGE PATTERN ANALYZER
+FINAL DATA ANALYSIS REPORT
+--------------------------------
+
+Total Participants: 15
+
+Most Used AI Application Categories:
+productivity     37.0
+social_media     35.0
+entertainment    31.0
+communication    28.0
+gaming           19.5
+
+Average Usage Frequency:
+social_media_frequency     10.200000
+entertainment_frequency     7.933333
+communication_frequency    11.466667
+gaming_frequency            4.466667
+productivity_frequency      9.666667
+
+Most Used Category: productivity
+
+Highest Average Frequency: communication_frequency

@@ -1,0 +1,14 @@
+AI APP USAGE PATTERN ANALYZER
+DATA ANALYSIS PROJECT SUMMARY
+================================
+
+1. Dataset Loaded Successfully
+2. Name and Email Columns Preserved
+3. Missing Values Checked and Handled
+4. Duplicate Records Checked
+5. Data Types Checked
+6. AI App Usage Analysis Completed
+7. Usage Frequency Analysis Completed
+8. Data Visualizations Created
+9. Important Insights Extracted
+10. Cleaned Dataset Saved Successfully
