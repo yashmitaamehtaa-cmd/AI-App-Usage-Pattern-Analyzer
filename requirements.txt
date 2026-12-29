@@ -1,5 +1,6 @@
-streamlit
+﻿streamlit
 pandas
-matplotlib
+numpy
+plotly
 scikit-learn
 openpyxl
