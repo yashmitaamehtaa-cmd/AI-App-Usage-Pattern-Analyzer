@@ -18,23 +18,127 @@ st.set_page_config(
 
 COLORS = ["#C97B63", "#7F9B8C", "#D4A373", "#8E9AAF", "#B5838D"]
 
-# Simple clean styling (matches .streamlit/config.toml)
+# Adaptive styling for both Light and Dark mode
 st.markdown(
     """
     <style>
+        :root {
+            --bg-main: #FAF7F2;
+            --bg-surface: #FFFDF9;
+            --bg-sidebar: #E8F1F8;
+            --bg-pill: #FFFFFF;
+            --bg-pill-hover: #F8FAF9;
+            --bg-badge: #F3ECE4;
+            --border-subtle: #E2E5E9;
+            --border-card: #E6DDD3;
+            --text-primary: #2B2623;
+            --text-muted: #6B5E55;
+            --text-badge: #4A3F38;
+            --accent-teal: #234E52;
+            --accent-teal-hover: #2B5B5C;
+            --accent-text: #FFFFFF;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-main: #0E1113;
+                --bg-surface: #171B1E;
+                --bg-sidebar: #121618;
+                --bg-pill: #1C2124;
+                --bg-pill-hover: #242B2F;
+                --bg-badge: #2A2522;
+                --border-subtle: #2A3136;
+                --border-card: #2E2A27;
+                --text-primary: #F2EFEA;
+                --text-muted: #B6AEA6;
+                --text-badge: #E8DDD2;
+                --accent-teal: #2F6F73;
+                --accent-teal-hover: #3B858A;
+                --accent-text: #FFFFFF;
+            }
+        }
+
+        .stApp {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+        }
         .block-container {
             padding-top: 2rem;
             max-width: 1200px;
         }
+
+        /* Sidebar */
+        [data-testid="stSidebar"] {
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-subtle);
+        }
+        [data-testid="stSidebar"] * {
+            color: var(--text-primary);
+        }
+        [data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+        }
+        [data-testid="stSidebar"] [data-testid="stRadio"] label {
+            display: flex !important;
+            align-items: center;
+            background-color: var(--bg-pill);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 0 14px;
+            margin: 0 !important;
+            width: 100% !important;
+            min-width: 100% !important;
+            height: 44px;
+            min-height: 44px;
+            max-height: 44px;
+            box-sizing: border-box;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        [data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-child {
+            display: none;
+        }
+        [data-testid="stSidebar"] [data-testid="stRadio"] label > div:last-child,
+        [data-testid="stSidebar"] [data-testid="stRadio"] label p {
+            width: 100%;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--text-primary);
+        }
+        [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+            border-color: var(--accent-teal-hover);
+            background-color: var(--bg-pill-hover);
+        }
+        [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked),
+        [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked):hover {
+            background-color: var(--accent-teal);
+            border-color: var(--accent-teal);
+            color: var(--accent-text) !important;
+            font-weight: 600;
+        }
+        [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) * {
+            color: var(--accent-text) !important;
+        }
+
+        /* Metrics & Cards */
         [data-testid="stMetric"] {
-            background: #FFFDF9;
-            border: 1px solid #E6DDD3;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-card);
             border-radius: 12px;
             padding: 14px 16px;
         }
+        [data-testid="stMetricLabel"],
+        [data-testid="stMetricValue"] {
+            color: var(--text-primary) !important;
+        }
         .user-card {
-            background: #FFFDF9;
-            border: 1px solid #E6DDD3;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-card);
             border-radius: 12px;
             padding: 14px 16px;
             margin-bottom: 12px;
@@ -42,18 +146,19 @@ st.markdown(
         .user-card-name {
             font-size: 16px;
             font-weight: 600;
-            color: #2B2623;
+            color: var(--text-primary);
             margin-bottom: 2px;
         }
         .user-card-sub {
             font-size: 13px;
-            color: #6B5E55;
+            color: var(--text-muted);
             margin-bottom: 8px;
         }
         .badge {
             display: inline-block;
-            background: #F3ECE4;
-            color: #4A3F38;
+            background-color: var(--bg-badge);
+            color: var(--text-badge);
+            border: 1px solid var(--border-card);
             padding: 3px 9px;
             border-radius: 12px;
             font-size: 12px;
@@ -61,7 +166,7 @@ st.markdown(
         }
     </style>
     """,
-    unsafe_allow_html=True
+    unsafe_allow_html=True,
 )
 
 app_columns = [
@@ -95,7 +200,6 @@ def style_chart(fig, height: int = 360):
         height=height,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#2B2623"),
         margin=dict(t=42, b=24, l=16, r=16),
     )
     return fig
@@ -141,9 +245,17 @@ data["user_type"] = data["cluster"].map(cluster_label_map)
 # Sidebar
 st.sidebar.title("Navigation")
 
+page_icons = {
+    "Overview": "◉ Overview",
+    "Usage Analysis": "▤ Usage Analysis",
+    "ML Predictions": "✦ ML Predictions",
+    "About": "ⓘ About",
+}
+
 page = st.sidebar.radio(
-    "Go to",
-    ["Overview", "Usage Analysis", "ML Predictions", "About"]
+    "◈ PAGES",
+    ["Overview", "Usage Analysis", "ML Predictions", "About"],
+    format_func=lambda name: page_icons.get(name, name),
 )
 
 st.sidebar.divider()
@@ -190,9 +302,7 @@ if filtered_data.empty:
     st.stop()
 
 
-# ==========================================
 # OVERVIEW
-# ==========================================
 if page == "Overview":
 
     total_usage = float(filtered_data[selected_categories].sum().sum())
@@ -232,7 +342,7 @@ if page == "Overview":
             labels={"label": "Category", "hours": "Hours"}
         )
         fig_bar.update_layout(showlegend=False)
-        st.plotly_chart(style_chart(fig_bar), width="stretch")
+        st.plotly_chart(style_chart(fig_bar), width="stretch", theme="streamlit")
 
     with right_col:
         fig_pie = px.pie(
@@ -244,7 +354,7 @@ if page == "Overview":
             title="Usage Share (%)"
         )
         fig_pie.update_traces(textposition="inside", textinfo="percent+label")
-        st.plotly_chart(style_chart(fig_pie), width="stretch")
+        st.plotly_chart(style_chart(fig_pie), width="stretch", theme="streamlit")
 
     st.subheader("Sample Users")
     sample_users = filtered_data.head(6).reset_index(drop=True)
@@ -284,9 +394,7 @@ if page == "Overview":
         )
 
 
-# ==========================================
 # USAGE ANALYSIS
-# ==========================================
 elif page == "Usage Analysis":
 
     st.subheader("Usage Breakdown")
@@ -319,7 +427,7 @@ elif page == "Usage Analysis":
             labels={"label": "Category", "hours": "Total Hours"}
         )
         fig.update_layout(showlegend=False)
-        st.plotly_chart(style_chart(fig, height=400), width="stretch")
+        st.plotly_chart(style_chart(fig, height=400), width="stretch", theme="streamlit")
 
     with tabs[1]:
         selected_freq_cols = [
@@ -346,7 +454,7 @@ elif page == "Usage Analysis":
                 labels={"label": "Category", "avg_opens": "Opens / Day"}
             )
             fig.update_layout(showlegend=False)
-            st.plotly_chart(style_chart(fig, height=400), width="stretch")
+            st.plotly_chart(style_chart(fig, height=400), width="stretch", theme="streamlit")
         else:
             st.info("No frequency columns found in this dataset.")
 
@@ -372,12 +480,10 @@ elif page == "Usage Analysis":
                 labels={"label": "Tool", "avg_hours": "Hours / Day"}
             )
             fig_ai.update_layout(showlegend=False)
-            st.plotly_chart(style_chart(fig_ai, height=400), width="stretch")
+            st.plotly_chart(style_chart(fig_ai, height=400), width="stretch", theme="streamlit")
 
 
-# ==========================================
 # ML PREDICTIONS
-# ==========================================
 elif page == "ML Predictions":
 
     if "prediction_history" not in st.session_state:
@@ -490,7 +596,7 @@ elif page == "ML Predictions":
             title="Social Media vs Productivity",
             labels={"social_media": "Social Media (hrs)", "productivity": "Productivity (hrs)", "user_type": "Group"}
         )
-        st.plotly_chart(style_chart(fig_scatter, height=400), width="stretch")
+        st.plotly_chart(style_chart(fig_scatter, height=400), width="stretch", theme="streamlit")
 
         col_a, col_b = st.columns([2, 3])
         with col_a:
@@ -513,7 +619,7 @@ elif page == "ML Predictions":
                 title="Users per Group"
             )
             fig_counts.update_layout(showlegend=False)
-            st.plotly_chart(style_chart(fig_counts, height=340), width="stretch")
+            st.plotly_chart(style_chart(fig_counts, height=340), width="stretch", theme="streamlit")
 
     with tab_perf:
         st.subheader("Random Forest Model")
@@ -538,34 +644,33 @@ elif page == "ML Predictions":
             color_discrete_sequence=COLORS
         )
         fig_imp.update_layout(showlegend=False)
-        st.plotly_chart(style_chart(fig_imp, height=360), width="stretch")
+        st.plotly_chart(style_chart(fig_imp, height=360), width="stretch", theme="streamlit")
         st.write(f"Top feature: **{imp_df.iloc[-1]['Feature']}**")
 
 
-# ==========================================
 # ABOUT
-# ==========================================
 elif page == "About":
 
     st.subheader("About")
     st.write(
         """
-         AI App Usage Pattern Analyzer is a Machine Learning project.
+AI App Usage Pattern Analyzer is a Machine Learning project.
 
-    **Technologies Used:**
-    - Python
-    - Pandas
-    - Matplotlib
-    - Scikit-learn
-    - Streamlit
+**Technologies Used:**
+- Python
+- Pandas
+- Plotly
+- Scikit-learn
+- Streamlit
 
-    **Machine Learning Algorithms:**
-    - K-Means Clustering
-    - Random Forest Regression
+**Machine Learning Algorithms:**
+- K-Means Clustering
+- Random Forest Regression
 
-    **Project Objective:**
+**Project Objective:**
 
-    To analyze application usage patterns and predict
-    estimated social media opening frequency.
-    """)
+To analyze application usage patterns and predict
+estimated social media opening frequency.
+        """
+    )
     st.metric("Total Users in Dataset", len(data))
