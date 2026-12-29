@@ -18,7 +18,7 @@ st.set_page_config(
 
 COLORS = ["#C97B63", "#7F9B8C", "#D4A373", "#8E9AAF", "#B5838D"]
 
-# Adaptive styling for both Light and Dark mode
+# Consistent light editorial styling across PC and phone
 st.markdown(
     """
     <style>
@@ -26,10 +26,10 @@ st.markdown(
             --bg-main: #FAF7F2;
             --bg-surface: #FFFDF9;
             --bg-sidebar: #E8F1F8;
-            --bg-pill: #FFFFFF;
-            --bg-pill-hover: #F8FAF9;
+            --bg-pill: #F7FBFE;
+            --bg-pill-hover: #DCEBF6;
             --bg-badge: #F3ECE4;
-            --border-subtle: #E2E5E9;
+            --border-subtle: #C6DCEF;
             --border-card: #E6DDD3;
             --text-primary: #2B2623;
             --text-muted: #6B5E55;
@@ -39,31 +39,14 @@ st.markdown(
             --accent-text: #FFFFFF;
         }
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-main: #0E1113;
-                --bg-surface: #171B1E;
-                --bg-sidebar: #121618;
-                --bg-pill: #1C2124;
-                --bg-pill-hover: #242B2F;
-                --bg-badge: #2A2522;
-                --border-subtle: #2A3136;
-                --border-card: #2E2A27;
-                --text-primary: #F2EFEA;
-                --text-muted: #B6AEA6;
-                --text-badge: #E8DDD2;
-                --accent-teal: #2F6F73;
-                --accent-teal-hover: #3B858A;
-                --accent-text: #FFFFFF;
-            }
-        }
-
         .stApp {
             background-color: var(--bg-main);
             color: var(--text-primary);
         }
         .block-container {
             padding-top: 2rem;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
             max-width: 1200px;
         }
 
@@ -90,7 +73,7 @@ st.markdown(
             padding: 0 14px;
             margin: 0 !important;
             width: 100% !important;
-            min-width: 100% !important;
+            min-width: 0 !important;
             height: 44px;
             min-height: 44px;
             max-height: 44px;
@@ -104,6 +87,7 @@ st.markdown(
         [data-testid="stSidebar"] [data-testid="stRadio"] label > div:last-child,
         [data-testid="stSidebar"] [data-testid="stRadio"] label p {
             width: 100%;
+            min-width: 0;
             margin: 0;
             white-space: nowrap;
             overflow: hidden;
@@ -163,6 +147,19 @@ st.markdown(
             border-radius: 12px;
             font-size: 12px;
             margin-right: 6px;
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .block-container {
+                padding-top: 1.25rem;
+                padding-left: 0.9rem;
+                padding-right: 0.9rem;
+            }
+            [data-testid="stMetric"] {
+                padding: 10px 12px;
+                margin-bottom: 8px;
+            }
         }
     </style>
     """,
@@ -200,6 +197,7 @@ def style_chart(fig, height: int = 360):
         height=height,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#2B2623"),
         margin=dict(t=42, b=24, l=16, r=16),
     )
     return fig
