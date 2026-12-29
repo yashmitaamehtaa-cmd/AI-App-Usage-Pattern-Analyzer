@@ -1,0 +1,101 @@
+user_id,Name,Email,social_media,entertainment,communication,gaming,productivity,social_media_frequency,entertainment_frequency,communication_frequency,gaming_frequency,productivity_frequency,occupation,chatgpt_hours,gemini_hours,copilot_hours,claude_hours,perplexity_hours,primary_ai_tool,ai_usage_purpose,weekly_usage_days,subscription_type,satisfaction_score,productivity_score
+U01,Vivaan Verma,user1@example.com,3.0,2.0,1.0,2.0,1.0,15,8,10,5,4,Student,0.7,1.4,1.8,2.5,2.3,Perplexity,Education,5,Paid,1,8
+U02,Aarav Singh,user2@example.com,4.0,3.0,1.0,2.0,1.0,18,10,8,6,3,Student,1.7,2.2,2.2,2.2,1.1,Copilot,Research,1,Paid,4,2
+U03,Meera Kapoor,user3@example.com,3.0,3.0,2.0,1.0,1.0,12,9,12,3,5,Researcher,0.8,2.0,0.6,0.9,0.0,Copilot,Content Creation,7,Paid,3,2
+U04,Ishaan Verma,user4@example.com,0.5,1.0,2.0,0.5,5.0,2,3,15,1,20,Developer,1.8,3.0,1.9,0.9,1.1,Gemini,Education,7,Paid,5,4
+U05,Vivaan Khan,user5@example.com,1.0,1.0,2.0,1.0,4.0,4,5,12,3,16,Developer,2.7,0.3,0.8,1.2,2.3,ChatGPT,Education,2,Free,3,9
+U06,Aanya Patel,user6@example.com,0.5,2.0,1.0,0.5,5.0,3,8,7,2,18,Developer,1.2,1.2,1.5,1.2,2.6,Copilot,Content Creation,4,Paid,4,3
+U07,Kabir Sharma,user7@example.com,2.0,1.0,3.0,0.5,3.0,8,4,18,2,12,Student,0.7,1.0,2.7,0.9,2.9,Claude,Content Creation,5,Free,3,7
+U08,Aarav Verma,user8@example.com,2.0,2.0,2.0,1.0,3.0,9,8,10,4,11,Other,3.0,2.6,2.5,0.4,1.3,Gemini,Education,6,Paid,4,8
+U09,Meera Kapoor,user9@example.com,1.0,1.0,3.0,0.5,4.0,5,4,17,2,15,Student,1.5,0.7,0.3,1.3,2.2,Claude,Problem Solving,4,Free,3,6
+U10,Arjun Patel,user10@example.com,5.0,3.0,1.0,3.0,0.5,22,12,6,10,2,Other,0.3,0.6,1.3,2.8,1.6,Perplexity,Education,3,Free,2,9
+U11,Aarav Khan,user11@example.com,4.0,2.0,1.0,3.0,1.0,17,8,7,12,4,Content Creator,0.1,1.3,0.8,2.0,1.8,Perplexity,Coding,2,Free,4,7
+U12,Meera Khan,user12@example.com,5.0,2.0,2.0,2.0,0.5,20,9,12,7,2,Student,0.3,1.3,0.0,2.7,0.7,Claude,Coding,5,Paid,4,10
+U13,Kabir Kapoor,user13@example.com,1.0,3.0,2.0,1.0,3.0,5,12,10,4,13,Student,1.9,0.8,2.3,1.8,0.7,Copilot,Problem Solving,4,Paid,1,3
+U14,Diya Patel,user14@example.com,2.0,3.0,2.0,0.5,2.0,9,11,12,2,8,Student,2.4,0.7,1.9,0.9,1.3,ChatGPT,Research,6,Paid,2,7
+U15,Rohan Sharma,user15@example.com,1.0,2.0,3.0,1.0,3.0,4,8,16,4,12,Developer,1.3,2.8,0.8,1.6,0.1,Claude,Education,7,Paid,4,2
+U016,Aditya Mehta,user16@example.com,2.8,1.4,0.5,3.8,1.7,3,7,4,6,12,Developer,0.2,1.3,2.2,0.0,1.0,Copilot,Coding,4,Free,5,8
+U017,Sana Singh,user17@example.com,3.2,2.9,1.6,3.9,1.9,18,5,21,10,12,Other,1.1,2.6,1.7,0.9,2.0,Gemini,Education,1,Paid,3,10
+U018,Sana Kapoor,user18@example.com,2.8,0.2,0.7,1.2,0.4,8,14,4,7,9,Other,3.0,1.7,1.3,1.3,1.2,Claude,Problem Solving,4,Paid,5,7
+U019,Diya Gupta,user19@example.com,0.7,1.4,2.0,2.8,3.4,3,10,21,3,18,Student,1.6,0.2,0.0,1.7,0.5,Gemini,Content Creation,3,Paid,3,5
+U020,Myra Kapoor,user20@example.com,0.7,1.5,3.0,2.6,2.8,11,14,25,1,8,Other,2.9,3.0,0.2,2.0,1.4,Copilot,Problem Solving,4,Free,3,1
+U021,Kiara Sharma,user21@example.com,3.2,1.6,0.2,3.7,2.8,11,4,21,8,13,Developer,2.6,2.5,2.6,1.4,0.4,Copilot,Problem Solving,3,Paid,1,6
+U022,Reyansh Joshi,user22@example.com,0.6,0.6,2.2,2.2,3.7,14,15,19,7,12,Other,0.0,2.9,2.7,1.3,1.9,Copilot,Problem Solving,3,Paid,4,4
+U023,Meera Mehta,user23@example.com,2.0,0.4,0.1,0.4,3.1,14,10,3,7,13,Content Creator,2.2,2.8,1.6,0.6,0.1,Copilot,Coding,6,Paid,3,8
+U024,Sana Joshi,user24@example.com,2.1,3.9,2.6,0.0,3.6,18,13,9,11,11,Developer,2.0,2.5,2.5,1.4,1.2,Perplexity,Problem Solving,1,Paid,1,8
+U025,Aanya Singh,user25@example.com,1.7,1.8,2.9,3.5,1.3,17,13,6,9,4,Content Creator,1.6,0.5,1.7,2.7,1.7,Copilot,Content Creation,7,Paid,5,4
+U026,Kiara Singh,user26@example.com,3.4,2.0,0.6,1.5,0.8,17,15,1,10,11,Other,0.8,1.5,0.4,2.4,0.1,Perplexity,Content Creation,2,Paid,1,6
+U027,Diya Sharma,user27@example.com,0.4,1.5,3.0,3.2,1.2,8,15,19,2,3,Researcher,1.9,0.6,0.4,0.5,1.9,ChatGPT,Content Creation,3,Paid,5,2
+U028,Myra Joshi,user28@example.com,3.3,3.9,1.6,0.5,3.3,18,3,9,9,20,Student,0.3,1.2,0.9,0.3,0.4,Perplexity,Research,4,Free,4,6
+U029,Kabir Kapoor,user29@example.com,3.7,3.0,2.1,2.9,2.0,12,8,17,8,4,Developer,1.3,0.2,2.7,1.5,1.4,Gemini,Problem Solving,6,Free,3,9
+U030,Meera Kapoor,user30@example.com,0.3,0.1,1.7,2.4,0.0,2,4,3,1,11,Content Creator,1.4,1.1,2.4,1.9,0.2,ChatGPT,Content Creation,4,Paid,2,6
+U031,Aanya Khan,user31@example.com,1.0,2.7,0.6,0.5,4.7,19,10,16,4,16,Researcher,2.9,3.0,2.6,1.0,1.1,Gemini,Research,3,Free,5,1
+U032,Aditya Malhotra,user32@example.com,0.8,0.4,1.3,1.7,2.3,2,11,21,11,4,Researcher,2.6,0.8,2.7,2.5,0.6,Claude,Problem Solving,6,Paid,3,7
+U033,Aarav Malhotra,user33@example.com,2.9,3.2,0.3,0.8,2.7,5,7,6,5,15,Developer,0.8,2.4,0.6,2.3,1.0,Claude,Problem Solving,4,Free,2,5
+U034,Meera Verma,user34@example.com,1.8,3.4,1.7,0.2,5.0,1,2,25,4,6,Developer,1.5,1.4,0.7,2.0,2.3,Perplexity,Education,7,Paid,2,4
+U035,Kabir Joshi,user35@example.com,1.9,3.5,2.7,0.7,0.0,13,5,15,5,14,Researcher,0.5,1.3,0.3,0.7,1.1,Gemini,Problem Solving,7,Paid,5,2
+U036,Myra Khan,user36@example.com,2.6,1.9,0.6,0.9,0.3,18,1,24,6,2,Student,2.7,2.9,2.3,0.6,2.3,Claude,Education,5,Paid,3,8
+U037,Aarav Patel,user37@example.com,1.9,3.7,1.6,0.2,2.5,6,2,20,2,8,Student,2.6,3.0,2.7,0.1,2.5,Claude,Coding,1,Paid,2,2
+U038,Kabir Verma,user38@example.com,3.8,2.3,1.7,0.2,0.4,19,10,17,6,9,Content Creator,0.9,1.7,1.2,0.7,0.8,Claude,Coding,4,Free,1,4
+U039,Meera Gupta,user39@example.com,1.0,1.6,2.0,1.2,1.6,3,1,15,10,19,Student,1.9,2.2,1.9,1.4,0.2,ChatGPT,Research,1,Paid,1,10
+U040,Aanya Verma,user40@example.com,2.2,2.0,0.4,1.4,0.3,8,6,10,3,15,Researcher,1.8,0.5,0.5,2.5,0.1,ChatGPT,Education,3,Free,3,1
+U041,Kiara Khan,user41@example.com,2.8,2.4,3.0,2.6,0.0,18,5,22,2,5,Researcher,0.5,0.9,2.8,0.2,1.6,Copilot,Coding,3,Free,4,1
+U042,Rohan Verma,user42@example.com,3.6,3.0,0.5,1.1,1.1,11,4,22,11,9,Other,2.3,2.9,2.6,1.2,3.0,Gemini,Coding,3,Paid,1,6
+U043,Arjun Joshi,user43@example.com,1.0,3.6,0.2,2.5,4.1,2,1,11,3,9,Researcher,1.6,1.7,2.9,1.9,1.0,Claude,Coding,1,Free,5,4
+U044,Ishaan Joshi,user44@example.com,2.2,1.7,0.0,0.3,4.4,5,9,2,6,19,Student,2.3,1.6,2.4,0.6,2.0,Gemini,Problem Solving,7,Paid,3,3
+U045,Arjun Mehta,user45@example.com,1.7,0.2,1.1,3.7,4.9,2,15,12,4,8,Content Creator,1.6,2.2,2.6,2.1,2.3,Copilot,Education,4,Free,2,10
+U046,Vivaan Verma,user46@example.com,1.4,2.2,2.6,3.9,3.7,8,14,6,3,14,Other,0.0,0.2,0.1,1.5,2.0,Perplexity,Coding,7,Paid,1,4
+U047,Aarav Mehta,user47@example.com,2.9,1.3,2.8,3.2,4.3,8,5,6,12,4,Student,1.0,1.8,2.2,0.7,2.3,Copilot,Education,5,Free,3,2
+U048,Kabir Sharma,user48@example.com,3.4,0.9,2.4,1.8,1.5,8,4,1,11,7,Content Creator,0.1,1.5,1.0,2.0,2.8,Claude,Content Creation,7,Free,3,9
+U049,Kabir Gupta,user49@example.com,1.1,0.3,2.3,1.4,2.5,18,6,1,2,9,Student,2.8,2.6,2.8,0.0,0.6,Perplexity,Content Creation,1,Paid,4,4
+U050,Ishaan Patel,user50@example.com,3.9,1.1,0.3,1.7,3.6,11,7,20,9,4,Other,2.6,0.5,2.4,2.3,0.1,Perplexity,Problem Solving,6,Free,2,10
+U051,Kabir Patel,user51@example.com,0.8,0.2,1.3,2.1,4.0,7,6,14,2,11,Researcher,2.5,2.9,2.6,2.3,0.5,Copilot,Content Creation,7,Free,2,4
+U052,Sana Gupta,user52@example.com,2.7,0.5,2.7,2.0,3.3,11,7,23,5,18,Other,0.9,0.2,2.4,0.3,0.4,Claude,Research,5,Paid,2,4
+U053,Ishaan Kapoor,user53@example.com,1.7,3.8,2.0,3.6,3.1,10,7,18,1,10,Researcher,0.2,0.6,0.8,1.3,2.0,Perplexity,Education,4,Paid,5,6
+U054,Rohan Kapoor,user54@example.com,1.7,2.3,2.0,1.9,2.2,7,9,16,12,6,Other,2.6,1.8,2.4,0.5,1.7,Copilot,Coding,4,Paid,3,3
+U055,Vivaan Verma,user55@example.com,1.1,2.7,1.9,0.4,4.8,8,11,10,4,7,Developer,2.8,2.0,0.3,2.9,0.7,Copilot,Research,1,Paid,5,10
+U056,Ishaan Sharma,user56@example.com,0.2,3.9,1.8,3.1,2.3,19,4,23,12,13,Student,0.3,0.7,2.6,1.6,2.1,Claude,Research,2,Free,5,1
+U057,Diya Malhotra,user57@example.com,1.0,2.6,0.0,3.0,3.9,4,13,14,4,6,Student,1.5,0.4,2.6,0.2,2.3,Copilot,Content Creation,5,Paid,3,5
+U058,Aditya Khan,user58@example.com,1.9,2.2,2.8,0.5,0.7,15,11,17,9,20,Developer,0.2,2.7,0.7,0.7,0.5,Copilot,Education,3,Paid,2,3
+U059,Anaya Joshi,user59@example.com,2.5,2.9,1.5,3.3,2.7,6,12,16,8,9,Researcher,2.3,0.7,2.4,2.5,1.8,Copilot,Coding,5,Paid,3,3
+U060,Aditya Kapoor,user60@example.com,3.4,1.1,2.3,1.9,1.2,15,2,23,5,8,Student,2.3,1.8,1.4,1.4,2.2,Gemini,Research,7,Paid,4,9
+U061,Rohan Gupta,user61@example.com,1.3,2.2,0.4,0.9,3.5,7,2,14,7,11,Developer,0.4,1.9,0.9,2.4,0.3,ChatGPT,Problem Solving,4,Free,3,5
+U062,Arjun Joshi,user62@example.com,1.7,0.8,1.3,3.6,2.9,1,14,25,10,13,Student,1.4,1.3,2.4,2.0,2.5,Gemini,Coding,6,Free,3,3
+U063,Diya Sharma,user63@example.com,3.8,1.2,1.2,3.6,4.2,18,12,24,9,20,Content Creator,1.6,1.8,0.7,3.0,2.9,Copilot,Content Creation,4,Free,1,2
+U064,Reyansh Kapoor,user64@example.com,2.0,1.1,1.5,1.6,3.3,13,12,6,8,5,Researcher,0.8,1.6,0.1,1.8,0.3,ChatGPT,Education,7,Paid,4,1
+U065,Sana Khan,user65@example.com,0.1,1.6,1.7,0.1,3.2,5,14,15,3,2,Content Creator,2.6,2.8,0.6,2.9,0.1,Perplexity,Problem Solving,1,Free,1,3
+U066,Rohan Malhotra,user66@example.com,1.3,1.8,1.0,3.5,1.4,14,5,3,8,1,Researcher,1.3,0.6,1.0,2.7,0.9,Gemini,Coding,2,Free,2,1
+U067,Myra Khan,user67@example.com,0.2,3.8,0.7,0.3,4.8,2,13,1,4,7,Developer,0.6,2.1,2.6,1.8,2.0,Gemini,Coding,3,Paid,2,6
+U068,Kiara Sharma,user68@example.com,2.5,1.0,1.4,0.5,4.7,15,12,9,6,6,Researcher,1.6,0.7,2.9,2.2,2.9,Gemini,Research,5,Free,4,4
+U069,Sana Patel,user69@example.com,3.9,2.9,2.3,0.7,1.6,19,1,10,10,13,Researcher,2.2,1.2,0.8,1.5,1.2,Claude,Coding,2,Free,5,10
+U070,Kabir Kapoor,user70@example.com,0.3,2.8,1.9,0.4,3.9,20,13,4,10,2,Developer,0.6,2.0,1.9,2.5,2.1,Copilot,Education,3,Paid,3,6
+U071,Anaya Khan,user71@example.com,1.7,1.5,1.5,1.4,4.2,16,2,14,6,15,Researcher,0.9,0.9,1.2,1.6,0.2,Perplexity,Education,4,Free,1,1
+U072,Myra Mehta,user72@example.com,1.7,2.9,2.9,1.1,4.0,18,13,16,8,14,Student,3.0,0.9,2.9,2.7,2.1,Perplexity,Coding,6,Paid,4,3
+U073,Kiara Patel,user73@example.com,1.1,3.4,2.5,0.3,4.4,8,13,15,10,20,Other,1.9,2.3,1.6,2.2,1.9,Perplexity,Research,4,Free,1,5
+U074,Vivaan Malhotra,user74@example.com,1.3,2.0,1.0,2.0,1.8,9,6,9,10,9,Developer,1.3,0.2,2.8,1.4,0.3,Copilot,Problem Solving,1,Free,3,1
+U075,Arjun Sharma,user75@example.com,2.1,0.8,0.7,1.6,2.8,8,12,16,11,16,Other,1.6,1.4,0.3,0.8,2.3,ChatGPT,Problem Solving,1,Paid,5,3
+U076,Diya Sharma,user76@example.com,0.4,0.9,2.1,1.2,2.9,16,9,17,6,14,Developer,0.4,3.0,2.9,0.7,2.6,Gemini,Research,6,Free,1,7
+U077,Myra Khan,user77@example.com,1.3,2.8,0.8,1.0,0.6,7,6,4,12,18,Developer,0.7,3.0,0.5,1.9,1.8,Copilot,Content Creation,5,Paid,4,9
+U078,Aditya Mehta,user78@example.com,0.8,3.0,0.8,2.4,3.8,20,5,4,4,10,Content Creator,1.0,0.2,2.9,2.3,0.4,Gemini,Education,7,Paid,3,2
+U079,Meera Gupta,user79@example.com,0.7,0.1,1.6,1.1,4.9,18,5,23,3,16,Content Creator,1.8,0.6,0.8,1.6,3.0,Copilot,Content Creation,2,Paid,3,2
+U080,Aanya Sharma,user80@example.com,2.3,1.9,1.3,0.7,0.3,16,2,3,7,16,Researcher,0.7,0.8,0.3,1.9,2.3,Gemini,Research,6,Paid,5,8
+U081,Aanya Patel,user81@example.com,2.5,0.2,0.4,2.3,1.5,8,2,18,7,20,Other,0.7,2.8,1.3,0.8,1.0,Copilot,Content Creation,2,Free,4,8
+U082,Sana Patel,user82@example.com,0.9,2.1,1.4,1.8,4.3,14,5,19,10,2,Developer,0.2,2.6,2.2,0.2,1.3,ChatGPT,Research,3,Free,3,6
+U083,Sana Verma,user83@example.com,3.8,0.8,0.6,2.6,0.8,6,9,3,3,1,Researcher,1.9,2.6,0.9,0.9,1.1,Perplexity,Problem Solving,5,Paid,1,9
+U084,Kabir Joshi,user84@example.com,2.8,1.9,0.1,1.2,1.4,15,2,22,4,9,Student,0.7,1.1,1.8,0.8,1.5,Gemini,Problem Solving,1,Free,2,10
+U085,Aditya Patel,user85@example.com,2.6,3.7,1.3,2.2,3.2,9,14,5,2,2,Developer,2.7,0.5,1.5,1.0,1.0,Copilot,Content Creation,5,Free,4,2
+U086,Ishaan Singh,user86@example.com,2.4,3.3,2.8,1.8,2.3,10,12,13,5,17,Student,2.6,2.5,1.2,1.6,2.5,ChatGPT,Content Creation,4,Free,1,8
+U087,Arjun Joshi,user87@example.com,1.8,2.4,2.7,2.9,3.0,1,2,8,11,19,Researcher,0.2,2.1,1.7,0.4,2.5,ChatGPT,Education,1,Free,5,9
+U088,Sana Sharma,user88@example.com,4.0,2.7,0.8,0.2,3.8,16,9,21,8,9,Content Creator,0.7,1.8,0.8,0.7,0.3,Perplexity,Problem Solving,2,Paid,5,4
+U089,Ishaan Patel,user89@example.com,1.7,3.3,2.9,1.9,2.0,11,11,4,3,11,Researcher,2.0,3.0,2.1,2.1,2.9,Copilot,Education,7,Free,3,10
+U090,Kabir Joshi,user90@example.com,1.2,3.8,2.4,2.2,2.3,11,5,11,2,13,Student,0.6,2.0,0.0,2.1,1.9,Gemini,Content Creation,1,Paid,5,1
+U091,Kiara Khan,user91@example.com,3.3,0.0,2.6,1.8,0.3,17,6,20,8,15,Developer,0.4,0.0,2.8,0.2,2.5,Claude,Research,4,Free,2,9
+U092,Aditya Sharma,user92@example.com,0.8,2.2,2.8,1.8,3.5,4,1,21,10,8,Other,2.8,2.5,1.6,1.2,2.1,ChatGPT,Problem Solving,1,Free,1,5
+U093,Myra Mehta,user93@example.com,1.2,0.1,1.2,0.9,4.2,4,8,4,11,5,Researcher,1.7,0.9,2.2,1.6,1.3,ChatGPT,Research,6,Paid,4,8
+U094,Diya Singh,user94@example.com,2.0,1.1,2.5,3.9,1.2,18,3,13,4,20,Developer,1.4,2.0,2.2,1.2,2.2,Perplexity,Education,7,Paid,3,1
+U095,Arjun Mehta,user95@example.com,3.5,1.1,2.4,1.7,4.7,17,5,1,5,10,Content Creator,2.4,2.8,2.0,0.6,2.9,Copilot,Education,2,Paid,4,1
+U096,Kiara Patel,user96@example.com,2.3,2.6,2.6,1.8,2.4,11,9,25,9,13,Content Creator,2.4,0.4,1.1,1.3,0.8,Claude,Coding,4,Paid,1,8
+U097,Diya Gupta,user97@example.com,3.5,3.9,0.7,1.5,4.3,14,1,11,12,16,Content Creator,0.6,0.3,0.2,2.7,2.4,Claude,Problem Solving,6,Free,2,7
+U098,Myra Malhotra,user98@example.com,1.5,2.7,2.5,3.9,2.5,2,3,17,10,11,Developer,0.3,0.3,2.0,1.8,1.6,Claude,Problem Solving,3,Paid,1,7
+U099,Kiara Verma,user99@example.com,3.5,1.8,1.6,1.8,3.6,14,14,21,3,3,Researcher,1.3,1.7,1.0,2.1,1.5,Copilot,Education,5,Paid,1,2
+U100,Diya Singh,user100@example.com,1.4,2.8,1.9,3.4,4.3,18,7,11,11,16,Developer,1.3,0.8,0.9,2.6,1.3,Gemini,Research,6,Free,3,8
