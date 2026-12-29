@@ -10,111 +10,54 @@ from sklearn.model_selection import cross_val_score
 from sklearn.preprocessing import StandardScaler
 
 
-# PAGE CONFIGURATION
 st.set_page_config(
     page_title="AI App Usage Analyzer",
-    page_icon="📌",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-PASTEL_COLORS = ["#C97B63", "#8FA89B", "#D9A773", "#9AA5B1", "#B5838D"]
+COLORS = ["#C97B63", "#7F9B8C", "#D4A373", "#8E9AAF", "#B5838D"]
 
-# PINTEREST / EDITORIAL STYLING
+# Simple clean styling (matches .streamlit/config.toml)
 st.markdown(
     """
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        html, body, [class*="css"] {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: #2B2623;
-        }
-        h1, h2, h3, .editorial-title {
-            font-family: 'Fraunces', serif !important;
-            letter-spacing: -0.02em;
-            color: #2B2623;
-        }
-        .stApp {
-            background-color: #FAF7F2;
-        }
         .block-container {
             padding-top: 2rem;
-            max-width: 1280px;
+            max-width: 1200px;
         }
-        [data-testid="stSidebar"] {
-            background-color: #F3ECE4;
-            border-right: 1px solid rgba(43, 38, 35, 0.08);
-        }
-        .editorial-hero {
-            background: linear-gradient(135deg, #FFFDF9 0%, #F5EAE1 100%);
-            border: 1px solid rgba(43, 38, 35, 0.08);
-            border-radius: 24px;
-            padding: 24px 28px;
-            margin-bottom: 18px;
-            box-shadow: 0 10px 28px rgba(43, 38, 35, 0.05);
-        }
-        .editorial-sub {
-            color: #6B5E55;
-            font-size: 16px;
-            margin: 6px 0 0 0;
-        }
-        [data-testid="stMetric"], .pin-card {
+        [data-testid="stMetric"] {
             background: #FFFDF9;
-            border: 1px solid rgba(43, 38, 35, 0.08);
-            border-radius: 20px;
-            padding: 18px 20px;
-            box-shadow: 0 8px 24px rgba(43, 38, 35, 0.04);
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            border: 1px solid #E6DDD3;
+            border-radius: 12px;
+            padding: 14px 16px;
         }
-        [data-testid="stMetric"]:hover, .pin-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 14px 30px rgba(43, 38, 35, 0.09);
+        .user-card {
+            background: #FFFDF9;
+            border: 1px solid #E6DDD3;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
         }
-        .pin-name {
-            font-family: 'Fraunces', serif;
-            font-size: 18px;
+        .user-card-name {
+            font-size: 16px;
             font-weight: 600;
             color: #2B2623;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
-        .pin-meta {
+        .user-card-sub {
             font-size: 13px;
             color: #6B5E55;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
-        .pin-tag {
+        .badge {
             display: inline-block;
             background: #F3ECE4;
-            color: #5C4D44;
-            padding: 4px 11px;
-            border-radius: 999px;
+            color: #4A3F38;
+            padding: 3px 9px;
+            border-radius: 12px;
             font-size: 12px;
-            font-weight: 600;
             margin-right: 6px;
-            margin-top: 4px;
-        }
-        .highlight-banner {
-            background: #FFFDF9;
-            border-left: 5px solid #C97B63;
-            border-top: 1px solid rgba(43, 38, 35, 0.06);
-            border-right: 1px solid rgba(43, 38, 35, 0.06);
-            border-bottom: 1px solid rgba(43, 38, 35, 0.06);
-            border-radius: 16px;
-            padding: 14px 18px;
-            margin-bottom: 16px;
-            color: #2B2623;
-        }
-        .stButton > button[kind="primary"] {
-            background: #C97B63;
-            color: #FFFDF9;
-            border: none;
-            border-radius: 999px;
-            padding: 0.55rem 1.4rem;
-            font-weight: 600;
-        }
-        .stButton > button[kind="primary"]:hover {
-            background: #B46750;
         }
     </style>
     """,
@@ -147,18 +90,17 @@ def format_label(col_name: str) -> str:
     )
 
 
-def style_fig(fig, height: int = 380):
+def style_chart(fig, height: int = 360):
     fig.update_layout(
         height=height,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Plus Jakarta Sans", color="#2B2623"),
-        margin=dict(t=48, b=28, l=18, r=18),
+        font=dict(color="#2B2623"),
+        margin=dict(t=42, b=24, l=16, r=16),
     )
     return fig
 
 
-# CACHED DATA LOADER (prefers 100-user CSV if synced, else Excel)
 @st.cache_data
 def load_data(excel_path: str, csv_path: str) -> tuple[pd.DataFrame, str]:
     excel_file = Path(excel_path)
@@ -171,13 +113,13 @@ def load_data(excel_path: str, csv_path: str) -> tuple[pd.DataFrame, str]:
         return csv_df, str(csv_file)
     if excel_df is not None:
         return excel_df, str(excel_file)
-    raise FileNotFoundError("Neither AI_App_Usage_Cleaned.xlsx nor dataset/app_usage.csv was found.")
+    raise FileNotFoundError("Dataset file not found (dataset/app_usage.csv or AI_App_Usage_Cleaned.xlsx).")
 
 
 raw_data, data_source = load_data("AI_App_Usage_Cleaned.xlsx", "dataset/app_usage.csv")
 available_categories = [c for c in app_columns if c in raw_data.columns]
 
-# COMPUTE CLUSTERS GLOBALLY SO SIDEBAR FILTER WORKS ON EVERY PAGE
+# Run K-Means upfront so sidebar filters work across all pages
 data = raw_data.copy()
 X_all = data[available_categories].fillna(0)
 scaler = StandardScaler()
@@ -196,36 +138,36 @@ cluster_label_map = {
 data["user_type"] = data["cluster"].map(cluster_label_map)
 
 
-# SIDEBAR NAVIGATION & FILTERS
-st.sidebar.title("📌 AI App Board")
+# Sidebar
+st.sidebar.title("Navigation")
 
 page = st.sidebar.radio(
-    "Project Navigation",
-    ["Dashboard", "Usage Analysis", "ML Predictions", "About Project"]
+    "Go to",
+    ["Overview", "Usage Analysis", "ML Predictions", "About"]
 )
 
 st.sidebar.divider()
-st.sidebar.subheader("Interactive Filters")
+st.sidebar.subheader("Filters")
 
 selected_categories = st.sidebar.multiselect(
-    "Select App Categories",
+    "App Categories",
     options=available_categories,
     default=available_categories,
     format_func=format_label
 )
 
 if not selected_categories:
-    st.sidebar.warning("Please select at least one category.")
+    st.sidebar.warning("Select at least one category.")
     selected_categories = available_categories
 
 user_types = sorted(data["user_type"].dropna().unique())
 selected_types = st.sidebar.multiselect(
-    "User Profiles",
+    "User Profile",
     options=user_types,
     default=user_types
 )
 
-search_query = st.sidebar.text_input("Search User (ID / Name / Email)").strip().lower()
+search_query = st.sidebar.text_input("Search by ID, Name or Email").strip().lower()
 
 filtered_data = data.copy()
 if selected_types:
@@ -239,52 +181,33 @@ if search_query:
     filtered_data = filtered_data[mask]
 
 
-# HERO HEADER
-st.markdown(
-    f"""
-    <div class="editorial-hero">
-        <h1 style="margin:0;">AI App Usage Pattern Analyzer</h1>
-        <p class="editorial-sub">
-            Editorial machine learning board for exploring mobile AI app usage, user pins, and daily habits.
-        </p>
-        <div style="margin-top:10px;">
-            <span class="pin-tag">Source: {data_source}</span>
-            <span class="pin-tag">Showing {len(filtered_data)} / {len(data)} Participants</span>
-        </div>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+# Page Header
+st.title("AI App Usage Analyzer")
+st.caption(f"Data source: {data_source} | Showing {len(filtered_data)} of {len(data)} users")
 
 if filtered_data.empty:
-    st.warning("No users match your current filters. Clear the search box or select more profiles.")
+    st.warning("No records match your filters. Try clearing the search box.")
     st.stop()
 
 
 # ==========================================
-# DASHBOARD PAGE
+# OVERVIEW
 # ==========================================
-if page == "Dashboard":
-
-    col1, col2, col3, col4 = st.columns(4)
+if page == "Overview":
 
     total_usage = float(filtered_data[selected_categories].sum().sum())
     avg_usage_per_user = total_usage / len(filtered_data)
     most_used_app = filtered_data[selected_categories].sum().idxmax()
 
-    col1.metric("Filtered Participants", len(filtered_data))
-    col2.metric("Selected Categories", len(selected_categories))
-    col3.metric("Total Usage (Hours)", f"{total_usage:,.1f}")
-    col4.metric("Avg Usage / User", f"{avg_usage_per_user:.1f} hrs")
+    col1, col2, col3, col4 = st.columns(4)
+    col1.metric("Users", len(filtered_data))
+    col2.metric("Categories", len(selected_categories))
+    col3.metric("Total Hours", f"{total_usage:,.1f}")
+    col4.metric("Avg / User", f"{avg_usage_per_user:.1f} hrs")
 
-    st.markdown(
-        f"""
-        <div class="highlight-banner">
-            <strong>Top Category (Filtered):</strong> {format_label(most_used_app)}
-            with <strong>{filtered_data[most_used_app].sum():,.1f}</strong> total hours
-        </div>
-        """,
-        unsafe_allow_html=True
+    st.info(
+        f"Most used category right now: **{format_label(most_used_app)}** "
+        f"({filtered_data[most_used_app].sum():,.1f} hrs total)"
     )
 
     usage_df = (
@@ -303,50 +226,50 @@ if page == "Dashboard":
             x="label",
             y="hours",
             color="label",
-            color_discrete_sequence=PASTEL_COLORS,
+            color_discrete_sequence=COLORS,
             text_auto=".1f",
-            title="App Usage Comparison",
-            labels={"label": "Category", "hours": "Total Hours"}
+            title="Total Usage by Category",
+            labels={"label": "Category", "hours": "Hours"}
         )
         fig_bar.update_layout(showlegend=False)
-        st.plotly_chart(style_fig(fig_bar), width="stretch")
+        st.plotly_chart(style_chart(fig_bar), width="stretch")
 
     with right_col:
         fig_pie = px.pie(
             usage_df,
             names="label",
             values="hours",
-            hole=0.48,
-            color_discrete_sequence=PASTEL_COLORS,
+            hole=0.45,
+            color_discrete_sequence=COLORS,
             title="Usage Share (%)"
         )
         fig_pie.update_traces(textposition="inside", textinfo="percent+label")
-        st.plotly_chart(style_fig(fig_pie), width="stretch")
+        st.plotly_chart(style_chart(fig_pie), width="stretch")
 
-    # PINTEREST-STYLE USER PROFILE PINS
-    st.subheader("Participant Pin Board")
-    pin_preview = filtered_data.head(6).reset_index(drop=True)
-    pin_cols = st.columns(3)
-    for idx, row in pin_preview.iterrows():
-        name = row.get("Name", f"Participant {idx + 1}")
+    st.subheader("Sample Users")
+    sample_users = filtered_data.head(6).reset_index(drop=True)
+    cols = st.columns(3)
+    for idx, row in sample_users.iterrows():
+        name = row.get("Name", f"User {idx + 1}")
         user_id = row.get("user_id", f"U-{idx + 1}")
         profile = row.get("user_type", "User")
-        ai_tool = row.get("primary_ai_tool", "AI App")
-        user_hours = float(row[selected_categories].sum()) if selected_categories else 0.0
-        with pin_cols[idx % 3]:
+        ai_tool = row.get("primary_ai_tool", "")
+        user_hours = float(row[selected_categories].sum())
+
+        tool_badge = f'<span class="badge">{ai_tool}</span>' if ai_tool else ""
+        with cols[idx % 3]:
             st.markdown(
                 f"""
-                <div class="pin-card">
-                    <div class="pin-name">{name}</div>
-                    <div class="pin-meta">ID: {user_id} · {user_hours:.1f} hrs selected</div>
-                    <span class="pin-tag">{profile}</span>
-                    <span class="pin-tag">{ai_tool}</span>
+                <div class="user-card">
+                    <div class="user-card-name">{name}</div>
+                    <div class="user-card-sub">ID: {user_id} | {user_hours:.1f} hrs</div>
+                    <span class="badge">{profile}</span>{tool_badge}
                 </div>
                 """,
                 unsafe_allow_html=True
             )
 
-    with st.expander("Preview Filtered Dataset & Download"):
+    with st.expander("View Full Table & Download Excel"):
         st.dataframe(filtered_data, width="stretch")
 
         output = BytesIO()
@@ -354,7 +277,7 @@ if page == "Dashboard":
             filtered_data.to_excel(writer, index=False)
 
         st.download_button(
-            label="📥 Download Filtered Dataset (.xlsx)",
+            label="Download Excel (.xlsx)",
             data=output.getvalue(),
             file_name="AI_App_Usage_Filtered.xlsx",
             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -362,16 +285,16 @@ if page == "Dashboard":
 
 
 # ==========================================
-# USAGE ANALYSIS PAGE
+# USAGE ANALYSIS
 # ==========================================
 elif page == "Usage Analysis":
 
-    st.subheader("AI Application Usage Analysis")
+    st.subheader("Usage Breakdown")
 
     available_ai_cols = [c for c in ai_tool_columns if c in filtered_data.columns]
-    tab_names = ["Total Usage Hours", "Average Daily Frequency"]
+    tab_names = ["Total Hours", "Daily Frequency"]
     if available_ai_cols:
-        tab_names.append("AI Tools Comparison")
+        tab_names.append("AI Tools")
 
     tabs = st.tabs(tab_names)
 
@@ -391,12 +314,12 @@ elif page == "Usage Analysis":
             y="hours",
             text_auto=".1f",
             color="label",
-            color_discrete_sequence=PASTEL_COLORS,
-            title="Total Usage by App Category",
-            labels={"label": "App Category", "hours": "Total Hours"}
+            color_discrete_sequence=COLORS,
+            title="Total Hours by App Category",
+            labels={"label": "Category", "hours": "Total Hours"}
         )
         fig.update_layout(showlegend=False)
-        st.plotly_chart(style_fig(fig, height=420), width="stretch")
+        st.plotly_chart(style_chart(fig, height=400), width="stretch")
 
     with tabs[1]:
         selected_freq_cols = [
@@ -418,14 +341,14 @@ elif page == "Usage Analysis":
                 y="avg_opens",
                 text_auto=".1f",
                 color="label",
-                color_discrete_sequence=PASTEL_COLORS,
-                title="Average Daily Opening Frequency",
-                labels={"label": "App Category", "avg_opens": "Average Opens / Day"}
+                color_discrete_sequence=COLORS,
+                title="Average Daily Opens",
+                labels={"label": "Category", "avg_opens": "Opens / Day"}
             )
             fig.update_layout(showlegend=False)
-            st.plotly_chart(style_fig(fig, height=420), width="stretch")
+            st.plotly_chart(style_chart(fig, height=400), width="stretch")
         else:
-            st.info("Frequency columns are not available in this dataset.")
+            st.info("No frequency columns found in this dataset.")
 
     if available_ai_cols:
         with tabs[2]:
@@ -444,16 +367,16 @@ elif page == "Usage Analysis":
                 y="avg_hours",
                 text_auto=".2f",
                 color="label",
-                color_discrete_sequence=PASTEL_COLORS,
-                title="Average Hours by AI Tool",
-                labels={"label": "AI Tool", "avg_hours": "Avg Hours / Day"}
+                color_discrete_sequence=COLORS,
+                title="Average Daily Hours per AI Tool",
+                labels={"label": "Tool", "avg_hours": "Hours / Day"}
             )
             fig_ai.update_layout(showlegend=False)
-            st.plotly_chart(style_fig(fig_ai, height=420), width="stretch")
+            st.plotly_chart(style_chart(fig_ai, height=400), width="stretch")
 
 
 # ==========================================
-# ML PREDICTIONS PAGE
+# ML PREDICTIONS
 # ==========================================
 elif page == "ML Predictions":
 
@@ -474,35 +397,35 @@ elif page == "ML Predictions":
         mae = 0.0
 
     tab_pred, tab_cluster, tab_perf = st.tabs([
-        "🎯 Live Predictor", "👥 User Clustering", "📈 Model Performance"
+        "Predictor", "User Clusters", "Model Accuracy"
     ])
 
     with tab_pred:
-        st.subheader("Predict Daily Social Media Opening Frequency")
-        st.write("Use a quick preset or adjust the sliders below:")
+        st.subheader("Estimate Daily Social Media Opens")
+        st.write("Pick a preset or move the sliders to test a user profile:")
 
         p1, p2, p3 = st.columns(3)
-        if p1.button("Light User Preset"):
+        if p1.button("Light User"):
             st.session_state.update(s_soc=0.5, s_ent=0.5, s_com=0.5, s_gam=0.0, s_pro=1.0)
-        if p2.button("Balanced User Preset"):
+        if p2.button("Moderate User"):
             st.session_state.update(s_soc=2.0, s_ent=1.5, s_com=1.0, s_gam=1.0, s_pro=2.5)
-        if p3.button("Heavy User Preset"):
+        if p3.button("Heavy User"):
             st.session_state.update(s_soc=4.5, s_ent=3.5, s_com=3.0, s_gam=3.0, s_pro=4.0)
 
         c1, c2 = st.columns(2)
         with c1:
-            social = st.slider("Social Media Hours", 0.0, 24.0, st.session_state.get("s_soc", 2.0), 0.5, key="s_soc")
-            entertainment = st.slider("Entertainment Hours", 0.0, 24.0, st.session_state.get("s_ent", 1.5), 0.5, key="s_ent")
-            communication = st.slider("Communication Hours", 0.0, 24.0, st.session_state.get("s_com", 1.0), 0.5, key="s_com")
+            social = st.slider("Social Media (hrs)", 0.0, 24.0, st.session_state.get("s_soc", 2.0), 0.5, key="s_soc")
+            entertainment = st.slider("Entertainment (hrs)", 0.0, 24.0, st.session_state.get("s_ent", 1.5), 0.5, key="s_ent")
+            communication = st.slider("Communication (hrs)", 0.0, 24.0, st.session_state.get("s_com", 1.0), 0.5, key="s_com")
         with c2:
-            gaming = st.slider("Gaming Hours", 0.0, 24.0, st.session_state.get("s_gam", 1.0), 0.5, key="s_gam")
-            productivity = st.slider("Productivity Hours", 0.0, 24.0, st.session_state.get("s_pro", 2.0), 0.5, key="s_pro")
+            gaming = st.slider("Gaming (hrs)", 0.0, 24.0, st.session_state.get("s_gam", 1.0), 0.5, key="s_gam")
+            productivity = st.slider("Productivity (hrs)", 0.0, 24.0, st.session_state.get("s_pro", 2.0), 0.5, key="s_pro")
             st.metric(
-                "Total Simulated Usage",
+                "Total Usage",
                 f"{social + entertainment + communication + gaming + productivity:.1f} hrs/day"
             )
 
-        if st.button("🚀 Predict Frequency & User Type", type="primary"):
+        if st.button("Predict", type="primary"):
             full_input = {
                 "social_media": social,
                 "entertainment": entertainment,
@@ -521,8 +444,8 @@ elif page == "ML Predictions":
             pred_user_type = cluster_label_map[pred_cluster]
 
             r1, r2 = st.columns(2)
-            r1.success(f"**Predicted Opening Frequency:** {prediction:.2f} opens/day")
-            r2.info(f"**Estimated User Profile:** {pred_user_type} (Cluster {pred_cluster})")
+            r1.success(f"Estimated Opens: **{prediction:.2f} / day**")
+            r2.info(f"User Group: **{pred_user_type}** (Cluster {pred_cluster})")
 
             st.session_state.prediction_history.append({
                 "Social Media": social,
@@ -531,43 +454,43 @@ elif page == "ML Predictions":
                 "Gaming": gaming,
                 "Productivity": productivity,
                 "Predicted Opens": round(prediction, 2),
-                "User Type": pred_user_type
+                "Group": pred_user_type
             })
 
             report = pd.DataFrame({
-                "App Category": [format_label(c) for c in available_categories],
-                "Usage Hours": new_user.iloc[0].values
+                "Category": [format_label(c) for c in available_categories],
+                "Hours": new_user.iloc[0].values
             })
-            report["Predicted Frequency"] = round(prediction, 2)
-            report["User Profile"] = pred_user_type
+            report["Predicted Opens"] = round(prediction, 2)
+            report["Group"] = pred_user_type
 
             st.download_button(
-                label="📥 Download Prediction Report (.csv)",
+                label="Download Result (.csv)",
                 data=report.to_csv(index=False),
-                file_name="AI_Prediction_Report.csv",
+                file_name="prediction_result.csv",
                 mime="text/csv"
             )
 
         st.divider()
-        st.subheader("Prediction History")
+        st.subheader("Recent Predictions")
         if st.session_state.prediction_history:
             st.dataframe(pd.DataFrame(st.session_state.prediction_history), width="stretch")
         else:
-            st.info("No predictions made yet. Use a preset or sliders above and click Predict!")
+            st.write("No predictions yet.")
 
     with tab_cluster:
-        st.subheader("User Clustering Results (K-Means)")
+        st.subheader("K-Means User Clusters")
         fig_scatter = px.scatter(
             filtered_data,
             x="social_media",
             y="productivity",
             color="user_type",
-            color_discrete_sequence=PASTEL_COLORS,
+            color_discrete_sequence=COLORS,
             hover_data=[c for c in ["user_id", "Name", "primary_ai_tool"] if c in filtered_data.columns],
-            title="Clusters: Social Media vs Productivity",
-            labels={"social_media": "Social Media Hours", "productivity": "Productivity Hours", "user_type": "Profile"}
+            title="Social Media vs Productivity",
+            labels={"social_media": "Social Media (hrs)", "productivity": "Productivity (hrs)", "user_type": "Group"}
         )
-        st.plotly_chart(style_fig(fig_scatter, height=420), width="stretch")
+        st.plotly_chart(style_chart(fig_scatter, height=400), width="stretch")
 
         col_a, col_b = st.columns([2, 3])
         with col_a:
@@ -578,23 +501,23 @@ elif page == "ML Predictions":
                 filtered_data["user_type"]
                 .value_counts()
                 .reset_index()
-                .rename(columns={"user_type": "Profile", "count": "Users"})
+                .rename(columns={"user_type": "Group", "count": "Users"})
             )
             fig_counts = px.bar(
                 counts_df,
-                x="Profile",
+                x="Group",
                 y="Users",
-                color="Profile",
-                color_discrete_sequence=PASTEL_COLORS,
+                color="Group",
+                color_discrete_sequence=COLORS,
                 text_auto=True,
-                title="User Profile Distribution"
+                title="Users per Group"
             )
             fig_counts.update_layout(showlegend=False)
-            st.plotly_chart(style_fig(fig_counts, height=360), width="stretch")
+            st.plotly_chart(style_chart(fig_counts, height=340), width="stretch")
 
     with tab_perf:
-        st.subheader("Random Forest Model Performance")
-        st.metric("Average Cross-Validation MAE", round(mae, 2))
+        st.subheader("Random Forest Model")
+        st.metric("Cross-Validation MAE", round(mae, 2))
 
         imp_df = (
             pd.Series(
@@ -612,45 +535,37 @@ elif page == "ML Predictions":
             orientation="h",
             title="Feature Importance",
             color="Feature",
-            color_discrete_sequence=PASTEL_COLORS
+            color_discrete_sequence=COLORS
         )
         fig_imp.update_layout(showlegend=False)
-        st.plotly_chart(style_fig(fig_imp, height=380), width="stretch")
-        st.write(f"**Most influential feature:** {imp_df.iloc[-1]['Feature']}")
+        st.plotly_chart(style_chart(fig_imp, height=360), width="stretch")
+        st.write(f"Top feature: **{imp_df.iloc[-1]['Feature']}**")
 
 
 # ==========================================
-# ABOUT PROJECT PAGE
+# ABOUT
 # ==========================================
-elif page == "About Project":
+elif page == "About":
 
-    st.markdown(
+    st.subheader("About")
+    st.write(
         """
-        <div class="pin-card">
-            <h3 style="margin-top:0;">About This Project</h3>
-            <p>
-                <strong>AI App Usage Pattern Analyzer</strong> is an interactive Machine Learning board
-                designed to explore mobile AI application usage patterns across five core categories.
-            </p>
-            <p>
-                <strong>Stack:</strong> Python, Pandas, Plotly, Scikit-learn (K-Means & Random Forest), Streamlit.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+         AI App Usage Pattern Analyzer is a Machine Learning project.
 
-    st.metric("Current Dataset Participants", len(data))
+    **Technologies Used:**
+    - Python
+    - Pandas
+    - Matplotlib
+    - Scikit-learn
+    - Streamlit
 
+    **Machine Learning Algorithms:**
+    - K-Means Clustering
+    - Random Forest Regression
 
-# FOOTER
-st.divider()
-st.markdown(
-    """
-    <div style="text-align:center; color:#6B5E55; padding:10px;">
-    <strong>AI App Usage Pattern Analyzer</strong> · Editorial Board Edition<br>
-    © 2026 AI App Usage Analyzer
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+    **Project Objective:**
+
+    To analyze application usage patterns and predict
+    estimated social media opening frequency.
+    """)
+    st.metric("Total Users in Dataset", len(data))
