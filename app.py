@@ -672,3 +672,37 @@ estimated social media opening frequency.
         """
     )
     st.metric("Total Users in Dataset", len(data))
+
+st.markdown("""
+<style>
+.custom-footer {
+    margin-top: 50px;
+    padding: 20px 10px 10px 10px;
+    border-top: 1px solid #E2E8F0;
+    text-align: center;
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.8;
+}
+.custom-footer a {
+    color: #3B82F6;
+    text-decoration: none;
+    margin: 0 8px;
+    font-weight: 500;
+}
+.custom-footer a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="custom-footer">
+    <div>
+        Crafted by Yashmita &amp; teammates &nbsp;•&nbsp; App Usage Analyzer
+    </div>
+    <div>
+        <a href="https://github.com/yashmitaamehtaa-cmd/AI-App-Usage-Pattern-Analyzer" target="_blank">GitHub</a>
+        •
+        <a href="#top">Back to top ↑</a>
+    </div>
+</div>
+""", unsafe_allow_html=True)
